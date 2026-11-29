@@ -4,9 +4,27 @@ import { useInView } from "react-intersection-observer";
 
 const experiences = [
   {
+    role: "Senior Data Scientist - FDE",
+    company: "Braze · London, UK",
+    period: "June 2026 – Present",
+    type: "",
+    highlights: [
+      {
+        title: "AI Decisioning Studio Deployments",
+        desc: "Led technical discovery across marketing workflows, campaigns, offer selection, and data dependencies, then deployed Braze AI Decisioning Studio for two EMEA enterprise customers. Designed data models and replaced rule-based campaigns with model-selected messaging, using holdout measurement to demonstrate 10% cohort revenue growth and $500K+ incremental revenue in four months.",
+        tags: ["Braze AI Decisioning", "Python", "SQL", "A/B & Holdout Testing"],
+      },
+      {
+        title: "Agentic Knowledge System",
+        desc: "Built an agentic RAG layer unifying customer meeting transcripts, documents, and decks into a searchable intelligence store for the FDE team. Combined semantic and keyword retrieval, reranking, and tool-calling agents for multi-step queries.",
+        tags: ["RAG", "Vector DB", "Reranking", "LLM Tool Use", "FastAPI"],
+      },
+    ],
+  },
+  {
     role: "Senior AI Engineer / Forward Deployed",
     company: "Google",
-    period: "April 2025 – Present",
+    period: "April 2025 – May 2026",
     type: "Full-time",
     highlights: [
       {
@@ -116,8 +134,8 @@ export default function Experience() {
                   <div>
                     <h3 className="text-2xl font-bold text-white">{exp.role}</h3>
                     <div className="flex items-center gap-3 mt-1">
-                      {exp.company && <><span className="text-primary font-semibold">{exp.company}</span><span className="text-slate-600">·</span></>}
-                      <span className="text-slate-400 text-sm">{exp.type}</span>
+                      {exp.company && <span className="text-primary font-semibold">{exp.company}</span>}
+                      {exp.type && <><span className="text-slate-600">·</span><span className="text-slate-400 text-sm">{exp.type}</span></>}
                     </div>
                   </div>
                   <span className="px-4 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-primary text-sm font-mono font-medium whitespace-nowrap">
