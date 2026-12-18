@@ -55,6 +55,31 @@ const projects = [
     previewBlocked: true,
   },
   {
+    title: "Wristmas Rumble",
+    anchor: "wristmas-rumble",
+    subtitle: "OpenAI Codex Shipmas London · December 2026",
+    description:
+      "Two players scan QR codes to turn their phones into controllers for a 60-second arcade duel. Tilt to dodge, flick your wrist to unleash a power and watch the crowd vote to change the rules mid-fight.",
+    longDesc:
+      "The arena browser runs the physics and draws each frame on Canvas. Phones send controls directly over WebRTC, with HTTP as a fallback. In a local simulation of 20 simultaneous matches, WebRTC cut API requests by 72%, from 740 to 205 per second.",
+    tags: ["JavaScript", "Canvas", "WebRTC", "Cloudflare Workers", "D1", "ChatGPT Sites"],
+    gradient: "from-teal-400/20 to-cyan-400/20",
+    accentColor: "#5EEAD4",
+    icon: "🎮",
+    features: [
+      "Four fighters, ten powers and six crowd-voted twists",
+      "Optional custom fighters generated with Codex",
+      "Touch and keyboard controls for play without motion sensors",
+    ],
+    link: "https://wristmas-rumble-shipmas-ldn.nobleshrew65.chatgpt.site/",
+    linkLabel: "Play",
+    github: "https://github.com/gnani4444/wristmas-rumble",
+    video: "/wristmas-rumble.mp4",
+    poster: "/wristmas-battle.png",
+    badge: "🥈 2nd Prize",
+    featured: false,
+  },
+  {
     title: "Campaign Intelligence Platform",
     subtitle: "GenAI Agentic Data Extraction System",
     description:
@@ -367,7 +392,8 @@ function ProjectCard({
 
   return (
     <div
-      className={`project-card rounded-2xl bg-dark-card border border-dark-border overflow-hidden transition-all duration-700 ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}`}
+      id={project.anchor}
+      className={`project-card scroll-mt-24 rounded-2xl bg-dark-card border border-dark-border overflow-hidden transition-all duration-700 ${project.video ? "lg:col-span-full" : ""} ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}`}
       style={{ transitionDelay: `${index * 150}ms` }}
     >
       {/* Card header gradient */}
@@ -376,7 +402,7 @@ function ProjectCard({
         style={{ boxShadow: `0 0 20px ${project.accentColor}40` }}
       />
 
-      <div className="p-7">
+      <div className={`p-7 ${project.video ? "lg:grid lg:grid-cols-2 lg:gap-x-8" : ""}`}>
         {/* Icon + Badge */}
         <div className="flex items-start justify-between mb-4">
           <div
@@ -407,8 +433,20 @@ function ProjectCard({
         </p>
         <p className="text-sm text-slate-400 leading-relaxed mb-4">{project.description}</p>
 
+        {project.video && (
+          <video
+            className="aspect-video w-full rounded-xl bg-black mb-5 lg:mb-0 lg:col-start-2 lg:row-start-1 lg:row-end-8 lg:self-center"
+            src={project.video}
+            poster={project.poster}
+            controls
+            playsInline
+            preload="none"
+            aria-label={`${project.title} gameplay demo with game audio`}
+          />
+        )}
+
         {/* Expandable details */}
-        <div className={`overflow-hidden transition-all duration-500 ${expanded ? "max-h-96" : "max-h-0"}`}>
+        <div className={`overflow-hidden transition-all duration-500 ${expanded ? "max-h-[36rem]" : "max-h-0"}`}>
           <p className="text-sm text-slate-500 leading-relaxed mb-4 pt-2 border-t border-dark-border">
             {project.longDesc}
           </p>
@@ -435,10 +473,32 @@ function ProjectCard({
         </div>
 
         {/* Actions */}
-        <div className="flex items-center gap-3">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 text-center text-sm font-semibold">
+          {project.link && (
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="py-3 rounded-xl font-bold text-dark hover:brightness-110"
+              style={{ background: project.accentColor }}
+            >
+              {project.linkLabel ?? "Live Demo"} ↗
+            </a>
+          )}
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="py-3 rounded-xl text-white border border-dark-border hover:bg-white/10"
+            >
+              GitHub ↗
+            </a>
+          )}
           <button
             onClick={() => setExpanded(!expanded)}
-            className="flex-1 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 border"
+            aria-expanded={expanded}
+            className={`col-span-full ${project.link && project.github ? "lg:col-span-1" : ""} py-2.5 rounded-xl transition-all duration-300 border`}
             style={{
               borderColor: `${project.accentColor}40`,
               color: project.accentColor,
@@ -454,7 +514,7 @@ function ProjectCard({
 }
 
 export default function Projects() {
-  const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true });
+  const { ref, inView } = useInView({ triggerOnce: true });
 
   const featuredProjects = projects.filter((p) => p.featured);
   const otherProjects = projects.filter((p) => !p.featured);
@@ -473,7 +533,7 @@ export default function Projects() {
           <div className="flex-1 h-px bg-gradient-to-r from-dark-border to-transparent" />
         </div>
         <p className="text-slate-400 mb-12 max-w-xl">
-          AI/ML systems I&apos;ve designed, built, and shipped — from GenAI agents to full-stack AI applications.
+          I build AI applications, automation tools and multiplayer games.
         </p>
 
         {/* Featured projects */}
@@ -487,7 +547,7 @@ export default function Projects() {
             <h3 className="text-sm font-mono text-slate-500 uppercase tracking-widest mb-6">
               More Projects
             </h3>
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {otherProjects.map((project, i) => (
                 <ProjectCard key={project.title} project={project} index={i} inView={inView} />
               ))}

@@ -49,7 +49,7 @@ portfolio/
 │       ├── Hero.tsx          # Canvas particle animation, typewriter, stat row
 │       ├── About.tsx         # Bio, animated stat counters, core stack cloud
 │       ├── Experience.tsx    # Vertical timeline, two roles, highlight cards
-│       ├── Projects.tsx      # Featured GiftVision card + two standard cards
+│       ├── Projects.tsx      # Featured demos and project cards with optional live and GitHub links
 │       ├── Certifications.tsx# Claude Certified Architect hero + 7 Coursera certs
 │       ├── Skills.tsx        # Animated bars, tier labels, hidden radar modal
 │       └── Contact.tsx       # Email CTA, availability grid, footer
@@ -90,6 +90,7 @@ Vertical timeline with two roles:
 - Live: https://v0-e-commerce-customization-platfor.vercel.app/
 
 **More Projects:**
+- [Wristmas Rumble](https://wristmas-rumble-shipmas-ldn.nobleshrew65.chatgpt.site/) won 2nd prize at OpenAI Codex Shipmas London in December 2026. Two players control a 60-second duel with their phones while spectators vote on twists. [Watch gameplay](https://www.gnaneshwarvanam.in/wristmas-rumble.mp4) · [View on GitHub](https://github.com/gnani4444/wristmas-rumble).
 - Campaign Intelligence Platform — multi-turn GenAI agentic loop for telecom campaign extraction (FastAPI, LangChain, OpenAI/Gemini, SQLite)
 - Agentic Job Discovery Engine — Playwright + Gemini scraper that reads/writes Google Sheets autonomously
 

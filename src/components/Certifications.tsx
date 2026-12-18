@@ -286,8 +286,13 @@ export default function Certifications() {
           <h3 className="text-sm font-mono text-slate-500 uppercase tracking-widest mb-6">
             Awards &amp; Recognition
           </h3>
-          <div className="grid sm:grid-cols-3 gap-4">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
+              {
+                icon: "🥈",
+                title: "OpenAI Codex Shipmas London",
+                body: "Won 2nd prize in December 2026 for Wristmas Rumble, an arcade duel where players use their phones as controllers and spectators vote on twists.",
+              },
               {
                 icon: "🏆",
                 title: "Fractal Client Champion",
